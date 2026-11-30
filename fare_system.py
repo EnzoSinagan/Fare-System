@@ -36,6 +36,7 @@ class Vehicle(ABC):
 
 
 # ===== Jeepney class (Developer A) =====
+
 class Jeepney(Vehicle):
     def __init__(self, plate_number, capacity, route):
         super().__init__(plate_number, capacity)
@@ -55,6 +56,7 @@ class Jeepney(Vehicle):
 
     def describe(self):
         return f"Jeepney {self.get_plate_number()} | Route: {self.__route} | Seats: {self.get_capacity()}"
+      
 # ===== Tricycle class (Developer B) =====
 
 class Tricycle(Vehicle):
@@ -78,3 +80,16 @@ class Tricycle(Vehicle):
         return f"Tricycle {self.get_plate_number()} | Barangay: {self.__barangay} | Seats: {self.get_capacity()}"
       
 # ===== Test code (Part 6 only) =====
+jeep = Jeepney("NXT 4521", 22, "Cubao - Quiapo")
+trike = Tricycle("TRX 108", 3, "San Isidro")
+
+print(jeep.describe())
+print(f"Jeepney fare, 3 km: {jeep.compute_fare(3):.2f}")
+print(f"Jeepney fare, 10 km: {jeep.compute_fare(10):.2f}")
+
+print(trike.describe())
+print(f"Tricycle fare, 2 km: {trike.compute_fare(2):.2f}")
+print(f"Tricycle fare, 5 km: {trike.compute_fare(5):.2f}")
+
+
+
